@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bonne Fête du Travail - Lab_Math</title>
+    <title>Bonne Fête du Travail - Lab_Math | Happy Workers' Day</title>
     <style>
         * {
             margin: 0;
@@ -59,6 +59,40 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            z-index: 2;
+        }
+
+        .lang-btn {
+            background: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .lang-btn.fr {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .lang-btn.en {
+            background: #f0f0f0;
+            color: #764ba2;
         }
 
         .icon {
@@ -186,6 +220,16 @@
             .wish-text {
                 font-size: 1.1em;
             }
+
+            .lang-switch {
+                top: 10px;
+                right: 15px;
+            }
+
+            .lang-btn {
+                padding: 5px 12px;
+                font-size: 0.8em;
+            }
         }
     </style>
 </head>
@@ -193,14 +237,19 @@
     <div id="particles"></div>
     
     <div class="container">
-        <div class="icon">👷‍♂️👷‍♀️</div>
+        <div class="lang-switch">
+            <button class="lang-btn fr" id="frBtn" onclick="switchLanguage('fr')">🇫🇷 FR</button>
+            <button class="lang-btn en" id="enBtn" onclick="switchLanguage('en')">🇬🇧 EN</button>
+        </div>
+
+        <div class="icon" id="icon">👷‍♂️👷‍♀️</div>
         
-        <h1>
+        <h1 id="title">
             <span class="highlight">Bonne Fête</span>
             <br>du Travail !
         </h1>
         
-        <div class="team">
+        <div class="team" id="teamText">
             📊 L'équipe de modélisation <span class="team-name">Lab_Math</span>
             <br>
             <span style="font-size: 0.9em;">de la <strong>SCSM Group</strong> et ses labels</span>
@@ -221,11 +270,11 @@
         </div>
         
         <div class="button-group">
-            <button class="btn btn-primary" onclick="newWish()">✨ Nouveau souhait</button>
-            <button class="btn btn-secondary" onclick="shareWish()">📤 Partager</button>
+            <button class="btn btn-primary" id="newWishBtn" onclick="newWish()">✨ Nouveau souhait</button>
+            <button class="btn btn-secondary" id="shareBtn" onclick="shareWish()">📤 Partager</button>
         </div>
         
-        <div class="footer">
+        <div class="footer" id="footer">
             🌟 Merci à tous les travailleurs pour votre dévouement 🌟
             <br>
             <small>SCSM Group - Lab_Math - CIE - Doloprint</small>
@@ -233,6 +282,104 @@
     </div>
 
     <script>
+        let currentLanguage = 'fr';
+        let currentWishIndex = 0;
+
+        // Contenu bilingue
+        const content = {
+            fr: {
+                title1: "Bonne Fête",
+                title2: "du Travail !",
+                team: "📊 L'équipe de modélisation <span class='team-name'>Lab_Math</span><br><span style='font-size: 0.9em;'>de la <strong>SCSM Group</strong> et ses labels</span>",
+                newWishBtn: "✨ Nouveau souhait",
+                shareBtn: "📤 Partager",
+                footer: "🌟 Merci à tous les travailleurs pour votre dévouement 🌟<br><small>SCSM Group - Lab_Math - CIE - Doloprint</small>",
+                icon: "👷‍♂️👷‍♀️",
+                wishes: [
+                    "Que ce 1er mai vous apporte reconnaissance et fierté pour tout ce que vous construisez chaque jour. Votre travail est la pierre angulaire de notre succès collectif.",
+                    "Au-delà des algorithmes et des modèles, c'est votre passion qui fait la différence. Bonne fête du travail à toute l'équipe !",
+                    "Chaque ligne de code, chaque calcul, chaque innovation mérite d'être célébrée. Merci pour votre engagement exceptionnel !",
+                    "Le travail n'est pas seulement une activité, c'est une contribution au progrès. Bravo pour votre dévouement au quotidien.",
+                    "En ce 1er mai, prenez le temps de reconnaître la valeur de votre travail. Vous êtes l'énergie qui fait avancer Lab_Math et SCSM Group.",
+                    "Des modèles mathématiques aux réalisations concrètes, votre travail transforme les idées en réalité. Bonne fête à tous !"
+                ]
+            },
+            en: {
+                title1: "Happy",
+                title2: "Workers' Day!",
+                team: "📊 The modeling team <span class='team-name'>Lab_Math</span><br><span style='font-size: 0.9em;'>from <strong>SCSM Group</strong> and its labels</span>",
+                newWishBtn: "✨ New Wish",
+                shareBtn: "📤 Share",
+                footer: "🌟 Thank you to all workers for your dedication 🌟<br><small>SCSM Group - Lab_Math - CIE - Doloprint</small>",
+                icon: "👷‍♂️👷‍♀️",
+                wishes: [
+                    "May this May 1st bring you recognition and pride for everything you build every day. Your work is the cornerstone of our collective success.",
+                    "Beyond algorithms and models, it's your passion that makes the difference. Happy Workers' Day to the whole team!",
+                    "Every line of code, every calculation, every innovation deserves to be celebrated. Thank you for your exceptional commitment!",
+                    "Work is not just an activity, it's a contribution to progress. Bravo for your daily dedication.",
+                    "This May 1st, take time to recognize the value of your work. You are the energy that drives Lab_Math and SCSM Group forward.",
+                    "From mathematical models to concrete achievements, your work transforms ideas into reality. Happy Workers' Day to all!"
+                ]
+            }
+        };
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Mettre à jour les styles des boutons
+            const frBtn = document.getElementById('frBtn');
+            const enBtn = document.getElementById('enBtn');
+            
+            if (lang === 'fr') {
+                frBtn.classList.add('fr');
+                frBtn.classList.remove('en');
+                enBtn.classList.add('en');
+                enBtn.classList.remove('fr');
+            } else {
+                enBtn.classList.add('fr');
+                enBtn.classList.remove('en');
+                frBtn.classList.add('en');
+                frBtn.classList.remove('fr');
+            }
+            
+            // Mettre à jour le contenu
+            document.getElementById('icon').textContent = content[lang].icon;
+            
+            const titleHTML = `<span class="highlight">${content[lang].title1}</span><br>${content[lang].title2}`;
+            document.getElementById('title').innerHTML = titleHTML;
+            
+            document.getElementById('teamText').innerHTML = content[lang].team;
+            document.getElementById('newWishBtn').textContent = content[lang].newWishBtn;
+            document.getElementById('shareBtn').textContent = content[lang].shareBtn;
+            document.getElementById('footer').innerHTML = content[lang].footer;
+            
+            // Mettre à jour le souhait actuel
+            const currentWish = document.getElementById('wishText').textContent;
+            const frWishes = content.fr.wishes;
+            const enWishes = content.en.wishes;
+            
+            // Trouver l'index du souhait actuel pour garder le même sens
+            if (lang === 'fr') {
+                const enIndex = enWishes.findIndex(w => w === currentWish);
+                if (enIndex !== -1 && frWishes[enIndex]) {
+                    document.getElementById('wishText').textContent = frWishes[enIndex];
+                    currentWishIndex = enIndex;
+                } else {
+                    document.getElementById('wishText').textContent = frWishes[0];
+                    currentWishIndex = 0;
+                }
+            } else {
+                const frIndex = frWishes.findIndex(w => w === currentWish);
+                if (frIndex !== -1 && enWishes[frIndex]) {
+                    document.getElementById('wishText').textContent = enWishes[frIndex];
+                    currentWishIndex = frIndex;
+                } else {
+                    document.getElementById('wishText').textContent = enWishes[0];
+                    currentWishIndex = 0;
+                }
+            }
+        }
+
         // Génération des particules
         function createParticles() {
             const container = document.getElementById('particles');
@@ -250,17 +397,16 @@
             }
         }
 
-        const wishes = [
-            "Que ce 1er mai vous apporte reconnaissance et fierté pour tout ce que vous construisez chaque jour. Votre travail est la pierre angulaire de notre succès collectif.",
-            "Au-delà des algorithmes et des modèles, c'est votre passion qui fait la différence. Bonne fête du travail à toute l'équipe !",
-            "Chaque ligne de code, chaque calcul, chaque innovation mérite d'être célébrée. Merci pour votre engagement exceptionnel !",
-            "Le travail n'est pas seulement une activité, c'est une contribution au progrès. Bravo pour votre dévouement au quotidien.",
-            "En ce 1er mai, prenez le temps de reconnaître la valeur de votre travail. Vous êtes l'énergie qui fait avancer Lab_Math et SCSM Group.",
-            "Des modèles mathématiques aux réalisations concrètes, votre travail transforme les idées en réalité. Bonne fête à tous !"
-        ];
-
         function newWish() {
-            const randomIndex = Math.floor(Math.random() * wishes.length);
+            const wishes = content[currentLanguage].wishes;
+            let randomIndex = Math.floor(Math.random() * wishes.length);
+            
+            // Éviter le même souhait deux fois de suite
+            while (randomIndex === currentWishIndex && wishes.length > 1) {
+                randomIndex = Math.floor(Math.random() * wishes.length);
+            }
+            
+            currentWishIndex = randomIndex;
             const wishText = document.getElementById('wishText');
             wishText.style.opacity = '0';
             setTimeout(() => {
@@ -271,15 +417,22 @@
 
         function shareWish() {
             const wish = document.getElementById('wishText').textContent;
+            const title = currentLanguage === 'fr' ? 'Bonne Fête du Travail' : "Happy Workers' Day";
+            
             if (navigator.share) {
                 navigator.share({
-                    title: 'Bonne Fête du Travail',
+                    title: title,
                     text: wish,
                     url: window.location.href
+                }).catch(() => {
+                    // Silencieux si l'utilisateur annule
                 });
             } else {
                 navigator.clipboard.writeText(wish).then(() => {
-                    alert('✨ Souhait copié dans le presse-papier !');
+                    const message = currentLanguage === 'fr' 
+                        ? '✨ Souhait copié dans le presse-papier !' 
+                        : '✨ Wish copied to clipboard!';
+                    alert(message);
                 });
             }
         }
