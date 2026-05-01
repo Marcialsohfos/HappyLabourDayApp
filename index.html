@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonne Fête du Travail - Lab_Math</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Particules animées */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .team {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 15px;
+        }
+
+        .team-name {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+        }
+
+        .wish-text {
+            font-size: 1.3em;
+            line-height: 1.6;
+            color: #555;
+            font-style: italic;
+        }
+
+        .quote {
+            font-size: 2em;
+            color: #764ba2;
+            opacity: 0.5;
+        }
+
+        .button-group {
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            margin: 5px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #764ba2;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .labels {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .label {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .wish-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <div class="icon">👷‍♂️👷‍♀️</div>
+        
+        <h1>
+            <span class="highlight">Bonne Fête</span>
+            <br>du Travail !
+        </h1>
+        
+        <div class="team">
+            📊 L'équipe de modélisation <span class="team-name">Lab_Math</span>
+            <br>
+            <span style="font-size: 0.9em;">de la <strong>SCSM Group</strong> et ses labels</span>
+        </div>
+        
+        <div class="labels">
+            <span class="label">CIE</span>
+            <span class="label">Doloprint</span>
+        </div>
+        
+        <div class="wish-card">
+            <div class="quote">"</div>
+            <div class="wish-text" id="wishText">
+                Que ce 1er mai vous apporte reconnaissance et fierté pour tout ce que vous construisez chaque jour.
+                Votre travail est la pierre angulaire de notre succès collectif.
+            </div>
+            <div class="quote" style="text-align: right;">"</div>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="newWish()">✨ Nouveau souhait</button>
+            <button class="btn btn-secondary" onclick="shareWish()">📤 Partager</button>
+        </div>
+        
+        <div class="footer">
+            🌟 Merci à tous les travailleurs pour votre dévouement 🌟
+            <br>
+            <small>SCSM Group - Lab_Math - CIE - Doloprint</small>
+        </div>
+    </div>
+
+    <script>
+        // Génération des particules
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 5 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = Math.random() * 4 + 4 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        const wishes = [
+            "Que ce 1er mai vous apporte reconnaissance et fierté pour tout ce que vous construisez chaque jour. Votre travail est la pierre angulaire de notre succès collectif.",
+            "Au-delà des algorithmes et des modèles, c'est votre passion qui fait la différence. Bonne fête du travail à toute l'équipe !",
+            "Chaque ligne de code, chaque calcul, chaque innovation mérite d'être célébrée. Merci pour votre engagement exceptionnel !",
+            "Le travail n'est pas seulement une activité, c'est une contribution au progrès. Bravo pour votre dévouement au quotidien.",
+            "En ce 1er mai, prenez le temps de reconnaître la valeur de votre travail. Vous êtes l'énergie qui fait avancer Lab_Math et SCSM Group.",
+            "Des modèles mathématiques aux réalisations concrètes, votre travail transforme les idées en réalité. Bonne fête à tous !"
+        ];
+
+        function newWish() {
+            const randomIndex = Math.floor(Math.random() * wishes.length);
+            const wishText = document.getElementById('wishText');
+            wishText.style.opacity = '0';
+            setTimeout(() => {
+                wishText.textContent = wishes[randomIndex];
+                wishText.style.opacity = '1';
+            }, 200);
+        }
+
+        function shareWish() {
+            const wish = document.getElementById('wishText').textContent;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Bonne Fête du Travail',
+                    text: wish,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(wish).then(() => {
+                    alert('✨ Souhait copié dans le presse-papier !');
+                });
+            }
+        }
+
+        createParticles();
+        
+        // Animation d'entrée fluide
+        window.addEventListener('load', () => {
+            document.querySelector('.container').style.animation = 'slideIn 0.8s ease-out';
+        });
+    </script>
+</body>
+</html>
